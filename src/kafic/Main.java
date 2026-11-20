@@ -1,12 +1,9 @@
-import kafic.Gost;
-import kafic.Kafic;
-import kafic.Konobar;
-import kafic.Sto;
-import kafic.placanje.Kartica;
-import kafic.placanje.Kes;
-import kafic.placanje.Novcanik;
+package kafic;
 
-import java.util.List;
+import placanje.Kartica;
+import placanje.Kes;
+import placanje.Novcanik;
+
 import java.util.Scanner;
 
 public class Main {
@@ -24,7 +21,7 @@ public class Main {
             System.out.println("===============================================");
             System.out.println("! Dobrodosli u Kafic ~Vela~ !");
             System.out.println("Izaberite opciju:\r\n"
-                    + "|1| - Sef \r\n"
+                    + "|1| - Sef\r\n"
                     + "|2| - Konobar\r\n"
                     + "|3| - Gost\r\n"
                     + "|0| - Izlaz");
@@ -53,9 +50,9 @@ public class Main {
 
         System.out.println("Unesite sifru kako biste pristupili programu Sefa:");
         String sifra = sc.next();
-        if(sifraSef.equals(sifra)){
+        if (sifraSef.equals(sifra)) {
             boolean uslov = true;
-            while(uslov) {
+            while (uslov) {
                 System.out.println("===============================================");
                 System.out.println("Meni\r\n"
                         + "|1| - Dodaj stolove  |2| - Ukloni stolove\r\n"
@@ -66,44 +63,62 @@ public class Main {
                 System.out.println("===============================================");
 
                 int izbor = sc.nextInt();
-                switch (izbor){
+                switch (izbor) {
                     case 1:
-                    System.out.println("Koliko zelite stolova da dodate, taj broj unesite:");
-                    kafic.dodajStolove(sc.nextInt());
-                    break;
+                        try {
+                            System.out.println("Koliko zelite stolova da dodate, taj broj unesite:");
+                            kafic.dodajStolove(sc.nextInt());
+                        } catch (IllegalArgumentException iae) {
+                            System.out.println(iae.getMessage());
+                        }
+                        break;
                     case 2:
-                    System.out.println("Unesite broj stola koji zelite da obrisete:");
-                    kafic.ukloniSto(sc.nextInt());
-                    break;
+                        try {
+                            System.out.println("Unesite broj stola koji zelite da obrisete:");
+                            kafic.ukloniSto(sc.nextInt());
+                        } catch (IllegalStateException ise) {
+                            System.out.println(ise.getMessage());
+                        } catch (IllegalArgumentException iae) {
+                            System.out.println(iae.getMessage());
+                        }
+                        break;
                     case 3:
-                    System.out.println("Kreiramo konobara, unesite njegovo ime:");
-                    kafic.dodajKonobara(sc.next());
-                    break;
+                        try {
+                            System.out.println("Kreiramo konobara, unesite njegovo ime:");
+                            kafic.dodajKonobara(sc.next());
+                        } catch (IllegalArgumentException iae) {
+                            System.out.println(iae.getMessage());
+                        }
+                        break;
                     case 4:
-                    System.out.println("Unesite ime konobara kojeg zelite ukloniti:");
-                    kafic.ukloniteKonobara(sc.next());
-                    break;
+                        try {
+                            System.out.println("Unesite ime konobara kojeg zelite ukloniti:");
+                            kafic.ukloniteKonobara(sc.next());
+                        } catch (IllegalStateException ise) {
+                            System.out.println(ise.getMessage());
+                        } catch (IllegalArgumentException iae) {
+                            System.out.println(iae.getMessage());
+                        }
+                        break;
                     case 5:
-                    System.out.println("Prikazivanje svih konobara u kaficu");
-                    kafic.prikaziKonobare();
-                    break;
+                        System.out.println("Prikazivanje svih konobara u kaficu");
+                        kafic.prikaziKonobare();
+                        break;
                     case 6:
-                    System.out.println("Prikazivanje svih stolova u kaficu");
-                    kafic.prikaziStolove();
-                    break;
+                        System.out.println("Prikazivanje svih stolova u kaficu");
+                        kafic.prikaziStolove();
+                        break;
                     case 7:
-                    System.out.println("Resetovanje kase..");
-                    kafic.resetujKasu();
-                    break;
+                        System.out.println("Resetovanje kase..");
+                        kafic.resetujKasu();
+                        break;
                     case 8:
-                    kafic.prikaziKasu();
-                    break;
+                        kafic.prikaziKasu();
+                        break;
                     case 0:
-                    uslov = false;
-                    break;
+                        uslov = false;
+                        break;
                 }
-
-
 
 
             }
@@ -133,47 +148,68 @@ public class Main {
                     k.prikaziStolove();
                     break;
                     case 2:
-                    System.out.println("Unesite tacan broj stola gde predajete meni, i taj sto postaje vas:");
-                    int brojStola = sc.nextInt();
-                    k.predajMeni(brojStola);
-                    System.out.println("- Uspesno ste odabrali vas sto i to je broj: "+brojStola);
-                    break;
+                    try {
+                        System.out.println("Unesite tacan broj stola gde predajete meni, i taj sto postaje vas:");
+                        int brojStola = sc.nextInt();
+                        k.predajMeni(brojStola);
+                        System.out.println("- Uspesno ste odabrali vas sto i to je broj: "+brojStola);
+                    } catch (IllegalArgumentException iae) {
+                        System.out.println(iae.getMessage());
+                    } catch (IllegalStateException ise){
+                        System.out.println(ise.getMessage());
+                    }
+                        break;
                     case 3:
                     k.prikaziMojeStolove();
                     break;
                     case 4:
-                        System.out.println("Pre nego sto napustite vas sto, proverite da li je placen racun.");
-                        System.out.println("Ukoliko je racun placen, vise niste za ovim stolom.");
-                        System.out.println("================================================================");
-                        System.out.println("Unesite broj stola koji zelite da proverite racun i napustite ga.");
-                        int brojStolaZaRacun;
-                        brojStolaZaRacun = sc.nextInt();
-                        if (k.placenRacun(brojStolaZaRacun)) {
-                            k.napustiSto(brojStolaZaRacun);
+                        try {
+                            System.out.println("Pre nego sto napustite vas sto, proverite da li je placen racun.");
+                            System.out.println("Ukoliko je racun placen, vise niste za ovim stolom.");
+                            System.out.println("================================================================");
+                            System.out.println("Unesite broj stola koji zelite da proverite racun i napustite ga.");
+                            int brojStolaZaRacun = sc.nextInt();
+                            if (k.placenRacun(brojStolaZaRacun)) {
+                                k.napustiSto(brojStolaZaRacun);
+                            }
+                        } catch (IllegalArgumentException iae) {
+                            System.out.println(iae.getMessage());
+                        } catch (IllegalStateException ise) {
+                            System.out.println(ise.getMessage());
                         }
                         break;
                     case 5:
                         k.proveriVreme();
                     break;
                     case 6:
-                    System.out.println("Kako zelite da naplatite gostu kes(1) ili kartica(2)");
-                    int iznosRacunaStola = k.gostZaPlacanje().getVrednostRacuna();
-                    kafic.dodajKasi(iznosRacunaStola);
-                    int izbor = sc.nextInt();
-                    if(izbor == 1){
-                        k.gostZaPlacanje().getNovcanik().getKes().plati();
-                        System.out.println("Uspesno ste naplatili racun stola.");
-                    }else if(izbor==2){
-                        k.gostZaPlacanje().getNovcanik().getKartica().plati();
-                        System.out.println("Uspesno ste naplatili racun stola.");
-                    }else{
-                        System.out.println("Niste uneli pravu opciju (1) ili (2)");
-                        break;
+                    try{
+                        int iznosRacunaStola = k.gostZaPlacanje().getVrednostRacuna();
+                        System.out.println("Kako zelite da naplatite gostu kes(1) ili kartica(2)");
+                        int izbor = sc.nextInt();
+                        if(izbor == 1){
+                            k.gostZaPlacanje().getNovcanik().getKes().plati();
+                            System.out.println("Uspesno ste naplatili racun stola.");
+                        }else if(izbor==2){
+                            k.gostZaPlacanje().getNovcanik().getKartica().plati();
+                            System.out.println("Uspesno ste naplatili racun stola.");
+                        }else{
+                            System.out.println("Niste uneli pravu opciju (1) ili (2)");
+                            break;
+                        }
+                        kafic.dodajKasi(iznosRacunaStola);
+                    } catch (IllegalStateException ise){
+                        System.out.println(ise.getMessage());
                     }
                     break;
                     case 7:
-                    System.out.println("Unesite broj stola koji zelite da castite u ime Kafica:");
-                    k.castiSto(sc.nextInt());
+                    try {
+                        System.out.println("Unesite broj stola koji zelite da castite u ime Kafica:");
+                        k.castiSto(sc.nextInt());
+                    } catch (IllegalStateException ise) {
+                        System.out.println(ise.getMessage());
+                    } catch (IllegalArgumentException iae) {
+                        System.out.println(iae.getMessage());
+                    }
                     break;
                     case 0:
                     uslov = false;
@@ -272,20 +308,39 @@ public class Main {
                     System.out.println("Konobar ce uskoro doci i doneti meni.");
                     break;
                 case 2:
-                    gost.getSto().getKonobar().pregledMenijaBezAlkPica();
+                    try {
+                        gost.pregledajMeniBezAlkPica();
+                    } catch (IllegalStateException ise) {
+                        System.out.println(ise.getMessage());
+                    }
                     break;
                 case 3:
-                    gost.getSto().getKonobar().pregledMenijaAlkPica();
+                    try{
+                        gost.pregledajMeniAlkPica();
+                    } catch (IllegalStateException ise) {
+                        System.out.println(ise.getMessage());
+                    }
                     break;
                 case 4:
-                    System.out.println("Narucujem bezalkoholno pice (1), Narucujem alkoholno pice (2)");
-                    int izborOT = sc.nextInt();
-                    System.out.println("Napisi broj po redu koje pice zelis poruciti.");
-                    int n = sc.nextInt();
-                    gost.naruciPice(izborOT,n);
+                    try {
+                        gost.proveraStolaIKonobara();
+                        System.out.println("Narucujem bezalkoholno pice (1), Narucujem alkoholno pice (2)");
+                        int izborOT = sc.nextInt();
+                        System.out.println("Napisi broj po redu koje pice zelis poruciti.");
+                        int n = sc.nextInt();
+                        gost.naruciPice(izborOT,n);
+                    } catch (IllegalStateException ise) {
+                        System.out.println(ise.getMessage());
+                    } catch (IllegalArgumentException iae) {
+                        System.out.println(iae.getMessage());
+                    }
                     break;
                 case 5:
-                    System.out.println("Vrednost racuna za vasim stolom je: "+gost.getVrednostRacuna());
+                    try {
+                        System.out.println("Vrednost racuna za vasim stolom je: "+gost.getVrednostRacuna());
+                    } catch (IllegalStateException ise) {
+                        System.out.println(ise.getMessage());
+                    }
                     break;
                 case 6:
                     System.out.println("Proverava kes(1) ili kartica(2)");
@@ -300,20 +355,26 @@ public class Main {
                     }
                     break;
                 case 7:
-                    System.out.println("Placanje racuna u toku..");
-                    System.out.println("Ukoliko zelite da platite kesom odaberite (1), a ukoliko zelite karticom (2)");
-                    int opcijaPlacanja = sc.nextInt();
-                    if(opcijaPlacanja == 1){
-                        gost.getNovcanik().getKes().plati();
-                        System.out.println("Uspesno ste platili racun.");
-                    }else if(opcijaPlacanja == 2){
-                        gost.getNovcanik().getKartica().plati();
-                        System.out.println("Uspesno ste platili racun.");
-                    }else{
-                        System.out.println("Niste uneli pravi izbor (1) ili (2)");
-                        break;
+                    try {
+                        gost.getNovcanik().getKes().proveraStola();
+                        System.out.println("Placanje racuna u toku..");
+                        System.out.println("Ukoliko zelite da platite kesom odaberite (1), a ukoliko zelite karticom (2)");
+                        int opcijaPlacanja = sc.nextInt();
+                        if(opcijaPlacanja == 1){
+                            gost.getNovcanik().getKes().plati();
+                            System.out.println("Uspesno ste platili racun.");
+                        }else if(opcijaPlacanja == 2){
+                            gost.getNovcanik().getKartica().plati();
+                            System.out.println("Uspesno ste platili racun.");
+                        }else{
+                            System.out.println("Niste uneli pravi izbor (1) ili (2)");
+                        }
+
+                    } catch (IllegalStateException ise) {
+                        System.out.println(ise.getMessage());
                     }
                     break;
+
                 case 0:
                     uslov = false;
                     break;

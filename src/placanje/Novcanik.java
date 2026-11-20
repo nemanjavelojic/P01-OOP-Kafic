@@ -1,6 +1,4 @@
-package kafic.placanje;
-
-import kafic.Gost;
+package placanje;
 
 public class Novcanik {
 

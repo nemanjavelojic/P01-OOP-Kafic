@@ -59,6 +59,14 @@ public class Kafic {
 
     public void dodajStolove(int n){
 
+        if(n<=0){
+            throw new IllegalArgumentException("Nisi uneo koliko dodajes stolova (Moguce pogresan broj minus ili 0)");
+        }
+
+        if(getStolovi().size()+n>10){
+            throw new IllegalArgumentException("Maksimum stolova je 10, mozete dodati jos: "+(10-getStolovi().size()));
+        }
+
         for(int i = 0; i < n; i++){
             Sto sto = new Sto();
             stolovi.add(sto);
@@ -68,25 +76,42 @@ public class Kafic {
 
     public void prikaziStolove() {
 
+        if(stolovi.isEmpty()){
+            System.out.println("Trenutno nemamo aktivnih stolova.");
+        }
         for(Sto s : stolovi){
             System.out.println(s.toString());
         }
+
 
     }
 
     public void ukloniSto(int n) {
 
-        for(Sto s : stolovi) {
-            if(s.getBrojStola() == n){
+        boolean stoNadjen = false;
+
+        for (Sto s : stolovi) {
+            if (s.getBrojStola() == n) {
+                stoNadjen = true;
+                if (!s.getGosti().isEmpty()) {
+                    throw new IllegalStateException("Za ovim stolom sedi gost/gosti, ne mozete ga trenutno ukloniti.");
+                }
                 stolovi.remove(s);
                 break;
             }
+        }
+
+        if(!stoNadjen){
+            throw new IllegalArgumentException("Sto sa ovim brojem nije pronadjen, nemoguce ukloniti.");
         }
 
     }
 
     public void prikaziKonobare() {
 
+        if(konobari.isEmpty()){
+            System.out.println("Trenutno nemamo ni jednog aktivnog konobara.");
+        }
         for(Konobar k : konobari)  {
             System.out.println(k.toString());
         }
@@ -96,8 +121,14 @@ public class Kafic {
     // Konobaru prosledjujem kafic(this), da bi kasnije imao pristup meniju pica za goste
     public void dodajKonobara(String imeKonobara) {
 
-        Konobar konobar = new Konobar(imeKonobara, this);
-        konobari.add(konobar);
+        for(Konobar k : this.konobari){
+            if(k.getIme().equalsIgnoreCase(imeKonobara)){
+                throw new IllegalArgumentException("Ne mozete dodati konobara sa ovim imenom vec postoji sa istim.");
+            }
+        }
+
+            Konobar konobar = new Konobar(imeKonobara, this);
+            konobari.add(konobar);
 
     }
 
@@ -105,10 +136,15 @@ public class Kafic {
 
         for(Konobar k : konobari) {
             if(k.getIme().equalsIgnoreCase(ime)){
+                if(!k.getStolovi().isEmpty()){
+                    throw new IllegalStateException("Konobar ima odabrane stolove za kojima trenutno radi, nije moguce ukloniti.");
+                }
                 konobari.remove(k);
-                break;
+                return;
             }
         }
+
+        throw new IllegalArgumentException("Konobar sa tim imenom nije pronadjen, ne mozemo ga obrisati.");
 
     }
 

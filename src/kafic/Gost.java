@@ -1,6 +1,6 @@
 package kafic;
 
-import kafic.placanje.Novcanik;
+import placanje.Novcanik;
 import narucivanje.Pice;
 
 import java.time.LocalDateTime;
@@ -19,7 +19,6 @@ public class Gost {
         this.prezime = prezime;
         this.godine = godine;
         this.novcanik = novcanik;
-        this.sto = sto;
     }
 
     public String getIme() {
@@ -48,6 +47,8 @@ public class Gost {
 
     public void naruciPice(int izborOT, int n) {
 
+        proveraStolaIKonobara();
+
         List<Pice> bezAlkoholnaPica;
         List<Pice> alkoholnaPica;
 
@@ -56,9 +57,17 @@ public class Gost {
 
         Pice pice = null;
 
+
+
         if (izborOT == 1) {
+            if(n<=0 || n>bezAlkoholnaPica.size()){
+                throw new IllegalArgumentException("Pice pod tim brojem ne postoji u meniju.");
+            }
             pice = bezAlkoholnaPica.get(n - 1);
         } else if (izborOT == 2) {
+            if(n<=0 || n>alkoholnaPica.size()){
+                throw new IllegalArgumentException("Pice pod tim brojem ne postoji u meniju.");
+            }
             pice = alkoholnaPica.get(n - 1);
         } else {
             System.out.println("Niste uneli pravi broj (1) ili (2)");
@@ -85,15 +94,42 @@ public class Gost {
 
     }
 
+
     public int getVrednostRacuna() {
 
         Sto s = getSto();
 
         int vrednostRacuna;
 
+        if(s == null) {
+            throw new IllegalStateException("Racun nije aktivan jer sto ne postoji.");
+        }
         vrednostRacuna = s.getRacun().getNovac();
 
         return vrednostRacuna;
+
+    }
+
+    public void proveraStolaIKonobara(){
+        if(getSto() == null){
+            throw new IllegalStateException("Prvo izaberite sto.");
+        }
+        if(getSto().getKonobar()==null){
+            throw new IllegalStateException("Sacekajte da konobar donese meni.");
+        }
+    }
+
+    public void pregledajMeniBezAlkPica() {
+
+        proveraStolaIKonobara();
+        getSto().getKonobar().pregledMenijaBezAlkPica();
+
+    }
+
+    public void pregledajMeniAlkPica() {
+
+        proveraStolaIKonobara();
+        getSto().getKonobar().pregledMenijaAlkPica();
 
     }
 

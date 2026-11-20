@@ -1,4 +1,4 @@
-package kafic.placanje;
+package placanje;
 
 public interface NacinPlacanja {
 
