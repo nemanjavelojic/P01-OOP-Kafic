@@ -57,42 +57,36 @@ public class Gost {
 
         Pice pice = null;
 
-
-
         if (izborOT == 1) {
-            if(n<=0 || n>bezAlkoholnaPica.size()){
+            if (n <= 0 || n > bezAlkoholnaPica.size()) {
                 throw new IllegalArgumentException("Pice pod tim brojem ne postoji u meniju.");
             }
             pice = bezAlkoholnaPica.get(n - 1);
         } else if (izborOT == 2) {
-            if(n<=0 || n>alkoholnaPica.size()){
+            if (n <= 0 || n > alkoholnaPica.size()) {
                 throw new IllegalArgumentException("Pice pod tim brojem ne postoji u meniju.");
             }
             pice = alkoholnaPica.get(n - 1);
         } else {
-            System.out.println("Niste uneli pravi broj (1) ili (2)");
+            throw new IllegalArgumentException("Niste uneli pravi broj (1) ili (2)");
         }
 
-        if(pice != null){
-
-            if(pice.piceZaOdrasle() && getGodine()<18){
-                System.out.println("Ne mozete naruciti alkoholno pice nemate dovoljno godina(18+)");
-            }else{
-                if(getNovcanik().getKes().getNovac() >= pice.getCena()+getVrednostRacuna()
-                        || getNovcanik().getKartica().getNovac() >= pice.getCena()+getVrednostRacuna()){
-                    if(getSto().getRacun().getListaPica().isEmpty()){
-                        getSto().setVremePorudzbine(LocalDateTime.now());
-                    }
-                    getSto().dodajNaRacun(pice);
-                }else{
-                    System.out.println("Nemate dovoljno novca da narucite pice.");
-                }
-
-            }
-
+        if (pice.piceZaOdrasle() && getGodine() < 18) {
+            throw new IllegalStateException("Ne mozete naruciti alkoholno pice nemate dovoljno godina(18+)");
         }
 
-    }
+        if (getNovcanik().getKes().getNovac() < pice.getCena() + getVrednostRacuna()
+                && getNovcanik().getKartica().getNovac() < pice.getCena() + getVrednostRacuna()) {
+            throw new IllegalStateException("Nemate dovoljno novca u kesu, a ni na kartici.");
+        }
+
+        if (getSto().getRacun().getListaPica().isEmpty()) {
+            getSto().setVremePorudzbine(LocalDateTime.now());
+        }
+        getSto().dodajNaRacun(pice);
+
+
+}
 
 
     public int getVrednostRacuna() {

@@ -24,6 +24,8 @@ public class Kartica implements NacinPlacanja {
 
         this.novac = placanje;
 
+        gost.getSto().getRacun().sacuvajUFajl(gost.getSto().getBrojStola(), "Kartica");
+
         gost.getSto().getRacun().ocistiRacun();
         gost.getSto().setVremePorudzbine(null);
     }

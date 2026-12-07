@@ -27,13 +27,13 @@ public class Kafic {
         this.kasa = 0;
     }
 
-    public List<Sto> kopijaStolova() {
+    public List<Sto> stolovi() {
 
         List<Sto> kopijaSvihStolova = new ArrayList<>();
 
         kopijaSvihStolova = stolovi;
 
-        return kopijaSvihStolova;
+        return stolovi;
 
     }
 

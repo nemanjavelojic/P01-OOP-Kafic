@@ -46,7 +46,7 @@ public class Konobar {
 
     public void prikaziStolove() {
 
-        for(Sto s : kafic.kopijaStolova()){
+        for(Sto s : kafic.stolovi()){
 
             System.out.println("=====Prikaz stola=====");
             System.out.println("Gosti ovog stola su:");

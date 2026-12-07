@@ -4,11 +4,10 @@ import placanje.Kartica;
 import placanje.Kes;
 import placanje.Novcanik;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
-
-
 
     Kafic kafic = new Kafic("Vela");
     Scanner sc = new Scanner(System.in);
@@ -27,7 +26,7 @@ public class Main {
                     + "|0| - Izlaz");
             System.out.println("===============================================");
 
-        int izbor = sc.nextInt();
+        int izbor = unesiBroj();
 
         switch (izbor) {
 
@@ -62,12 +61,12 @@ public class Main {
                         + "|0| - Izlaz");
                 System.out.println("===============================================");
 
-                int izbor = sc.nextInt();
+                int izbor = unesiBroj();
                 switch (izbor) {
                     case 1:
                         try {
                             System.out.println("Koliko zelite stolova da dodate, taj broj unesite:");
-                            kafic.dodajStolove(sc.nextInt());
+                            kafic.dodajStolove(unesiBroj());
                         } catch (IllegalArgumentException iae) {
                             System.out.println(iae.getMessage());
                         }
@@ -75,7 +74,7 @@ public class Main {
                     case 2:
                         try {
                             System.out.println("Unesite broj stola koji zelite da obrisete:");
-                            kafic.ukloniSto(sc.nextInt());
+                            kafic.ukloniSto(unesiBroj());
                         } catch (IllegalStateException ise) {
                             System.out.println(ise.getMessage());
                         } catch (IllegalArgumentException iae) {
@@ -143,14 +142,14 @@ public class Main {
                     System.out.println("===============================================");
 
 
-                switch (sc.nextInt()){
+                switch (unesiBroj()){
                     case 1:
                     k.prikaziStolove();
                     break;
                     case 2:
                     try {
                         System.out.println("Unesite tacan broj stola gde predajete meni, i taj sto postaje vas:");
-                        int brojStola = sc.nextInt();
+                        int brojStola = unesiBroj();
                         k.predajMeni(brojStola);
                         System.out.println("- Uspesno ste odabrali vas sto i to je broj: "+brojStola);
                     } catch (IllegalArgumentException iae) {
@@ -168,7 +167,7 @@ public class Main {
                             System.out.println("Ukoliko je racun placen, vise niste za ovim stolom.");
                             System.out.println("================================================================");
                             System.out.println("Unesite broj stola koji zelite da proverite racun i napustite ga.");
-                            int brojStolaZaRacun = sc.nextInt();
+                            int brojStolaZaRacun = unesiBroj();
                             if (k.placenRacun(brojStolaZaRacun)) {
                                 k.napustiSto(brojStolaZaRacun);
                             }
@@ -185,7 +184,7 @@ public class Main {
                     try{
                         int iznosRacunaStola = k.gostZaPlacanje().getVrednostRacuna();
                         System.out.println("Kako zelite da naplatite gostu kes(1) ili kartica(2)");
-                        int izbor = sc.nextInt();
+                        int izbor = unesiBroj();
                         if(izbor == 1){
                             k.gostZaPlacanje().getNovcanik().getKes().plati();
                             System.out.println("Uspesno ste naplatili racun stola.");
@@ -204,7 +203,7 @@ public class Main {
                     case 7:
                     try {
                         System.out.println("Unesite broj stola koji zelite da castite u ime Kafica:");
-                        k.castiSto(sc.nextInt());
+                        k.castiSto(unesiBroj());
                     } catch (IllegalStateException ise) {
                         System.out.println(ise.getMessage());
                     } catch (IllegalArgumentException iae) {
@@ -235,7 +234,7 @@ public class Main {
             + "|2| Ne"
             );
 
-            int izbor = sc.nextInt();
+            int izbor = unesiBroj();
             switch (izbor) {
 
                 case 1:
@@ -250,15 +249,15 @@ public class Main {
                 String prezime = sc.next();
                 System.out.println("Unesite koliko imate godina:");
                 System.out.println("===============================================");
-                int godine = sc.nextInt();
+                int godine = unesiBroj();
                 System.out.println("|=| Vas novcanik |=|");
                 System.out.println("Unesite koliko novca imate kod sebe:");
                 System.out.println("===============================================");
-                int kesIznos = sc.nextInt();
+                int kesIznos = unesiBroj();
                 Kes kes = new Kes(kesIznos);
                 System.out.println("Unesite koliko novca imate na kartici:");
                 System.out.println("===============================================");
-                int karticaIznos = sc.nextInt();
+                int karticaIznos = unesiBroj();
                 Kartica kartica = new Kartica(karticaIznos);
                 Novcanik novcanik = new Novcanik(kes, kartica);
                 kafic.getGosti().add(new Gost(ime, prezime, godine, novcanik));
@@ -297,13 +296,13 @@ public class Main {
                     + "|7| - Plati racun  |0| - Izlaz");
             System.out.println("===============================================");
 
-            int izbor = sc.nextInt();
+            int izbor = unesiBroj();
             switch (izbor) {
 
                 case 1:
                     kafic.prikaziStoloveGostu();
                     System.out.println("Unesite broja za kolim zelite da sedite:");
-                    int brojStola = sc.nextInt();
+                    int brojStola = unesiBroj();
                     sediZaStolom(brojStola,gost);
                     System.out.println("Konobar ce uskoro doci i doneti meni.");
                     break;
@@ -325,9 +324,9 @@ public class Main {
                     try {
                         gost.proveraStolaIKonobara();
                         System.out.println("Narucujem bezalkoholno pice (1), Narucujem alkoholno pice (2)");
-                        int izborOT = sc.nextInt();
+                        int izborOT = unesiBroj();
                         System.out.println("Napisi broj po redu koje pice zelis poruciti.");
-                        int n = sc.nextInt();
+                        int n = unesiBroj();
                         gost.naruciPice(izborOT,n);
                     } catch (IllegalStateException ise) {
                         System.out.println(ise.getMessage());
@@ -344,7 +343,7 @@ public class Main {
                     break;
                 case 6:
                     System.out.println("Proverava kes(1) ili kartica(2)");
-                    int opcija = sc.nextInt();
+                    int opcija = unesiBroj();
                     if(opcija == 1){
                         System.out.println("U novcaniku imate: "+gost.getNovcanik().getKes().getNovac()+" rsd.");
                     }else if(opcija == 2){
@@ -359,7 +358,7 @@ public class Main {
                         gost.getNovcanik().getKes().proveraStola();
                         System.out.println("Placanje racuna u toku..");
                         System.out.println("Ukoliko zelite da platite kesom odaberite (1), a ukoliko zelite karticom (2)");
-                        int opcijaPlacanja = sc.nextInt();
+                        int opcijaPlacanja = unesiBroj();
                         if(opcijaPlacanja == 1){
                             gost.getNovcanik().getKes().plati();
                             System.out.println("Uspesno ste platili racun.");
@@ -397,6 +396,18 @@ public class Main {
 
         }
 
+    }
+
+    private int unesiBroj() {
+        while (true) {
+            try {
+                int broj = sc.nextInt();
+                return broj;
+            } catch (InputMismatchException e) {
+                System.out.println("Uneli ste slova umesto broja, greska.");
+                sc.nextLine();
+            }
+        }
     }
 
 

@@ -24,6 +24,8 @@ public class Kes implements NacinPlacanja {
 
         this.novac = placanje;
 
+        gost.getSto().getRacun().sacuvajUFajl(gost.getSto().getBrojStola(), "Kes");
+
         gost.getSto().getRacun().ocistiRacun();
         gost.getSto().setVremePorudzbine(null);
     }
