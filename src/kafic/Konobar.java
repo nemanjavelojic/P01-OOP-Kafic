@@ -11,7 +11,6 @@ public class Konobar {
     private String ime;
     private List<Sto> stolovi;
     private Kafic kafic;
-    private Gost gost;
 
     public Konobar(String ime, Kafic kafic) {
         this.ime = ime;
@@ -219,10 +218,6 @@ public class Konobar {
 
     public Kafic getKafic() {
         return kafic;
-    }
-
-    public Gost getGost() {
-        return gost;
     }
 
     @Override

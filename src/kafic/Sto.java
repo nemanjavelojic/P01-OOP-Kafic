@@ -30,6 +30,14 @@ public class Sto {
 
     }
 
+    public void zatvoriRacun(String nacinPlacanja) {
+
+        racun.sacuvajUFajl(brojStola, nacinPlacanja);
+        racun.ocistiRacun();
+        vremePorudzbine = null;
+
+    }
+
     public List<Gost> getGosti() {
         return gosti;
     }

@@ -1,5 +1,6 @@
 package kafic;
 
+import placanje.NacinPlacanja;
 import placanje.Novcanik;
 import narucivanje.Pice;
 
@@ -103,6 +104,23 @@ public class Gost {
         return vrednostRacuna;
 
     }
+
+    public void platiRacun(NacinPlacanja nacinPlacanja, String naziv) {
+
+        if (sto == null) {
+            throw new IllegalStateException("Trenutno gost nije ni za jednim stolom, racun nije aktivan");
+        }
+
+        if (getVrednostRacuna() == 0) {
+            throw new IllegalStateException("Nemate sta da platite, racun je 0 rsd.");
+        }
+
+        nacinPlacanja.plati(getVrednostRacuna());
+
+        sto.zatvoriRacun(naziv);
+
+    }
+
 
     public void proveraStolaIKonobara(){
         if(getSto() == null){

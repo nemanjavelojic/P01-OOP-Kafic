@@ -11,8 +11,8 @@ import java.util.List;
 
 public class Racun {
 
-    public int novac;
-    public List<Pice> listaPica;
+    private int novac;
+    private List<Pice> listaPica;
 
     public Racun() {
         this.novac = 0;

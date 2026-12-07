@@ -1,40 +1,20 @@
 package placanje;
 
-import kafic.Gost;
-
 public class Kes implements NacinPlacanja {
 
     private int novac;
-    private Gost gost;
 
     public Kes(int novac) {
         this.novac = novac;
     }
 
     @Override
-    public void plati() {
+    public void plati(int iznos) {
 
-        proveraStola();
-
-        if(gost.getVrednostRacuna() == 0){
-            throw new IllegalStateException("Nemate sta da platite, racun je 0 rsd.");
+        if(novac < iznos){
+            throw new IllegalStateException("Nemate dovoljno kesa.");
         }
-
-        int placanje = this.novac - gost.getVrednostRacuna();
-
-        this.novac = placanje;
-
-        gost.getSto().getRacun().sacuvajUFajl(gost.getSto().getBrojStola(), "Kes");
-
-        gost.getSto().getRacun().ocistiRacun();
-        gost.getSto().setVremePorudzbine(null);
-    }
-
-    public void proveraStola(){
-
-        if(gost.getSto() == null){
-            throw new IllegalStateException("Trenutno gost nije ni za jednim stolom, racun nije aktivan");
-        }
+        novac -= iznos;
 
     }
 
@@ -42,11 +22,4 @@ public class Kes implements NacinPlacanja {
         return novac;
     }
 
-    public Gost getGost() {
-        return gost;
-    }
-
-    public void setGost(Gost gost) {
-        this.gost = gost;
-    }
 }

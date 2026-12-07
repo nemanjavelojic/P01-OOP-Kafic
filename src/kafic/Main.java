@@ -186,10 +186,10 @@ public class Main {
                         System.out.println("Kako zelite da naplatite gostu kes(1) ili kartica(2)");
                         int izbor = unesiBroj();
                         if(izbor == 1){
-                            k.gostZaPlacanje().getNovcanik().getKes().plati();
+                            k.gostZaPlacanje().platiRacun(k.gostZaPlacanje().getNovcanik().getKes(), "Kes");
                             System.out.println("Uspesno ste naplatili racun stola.");
                         }else if(izbor==2){
-                            k.gostZaPlacanje().getNovcanik().getKartica().plati();
+                            k.gostZaPlacanje().platiRacun(k.gostZaPlacanje().getNovcanik().getKartica(), "Kartica");
                             System.out.println("Uspesno ste naplatili racun stola.");
                         }else{
                             System.out.println("Niste uneli pravu opciju (1) ili (2)");
@@ -264,8 +264,6 @@ public class Main {
 
 
                 gost = kafic.pronadjiGosta(ime,prezime);
-                kes.setGost(gost);
-                kartica.setGost(gost);
 
                 break;
                 case 2:
@@ -355,16 +353,18 @@ public class Main {
                     break;
                 case 7:
                     try {
-                        gost.getNovcanik().getKes().proveraStola();
                         System.out.println("Placanje racuna u toku..");
                         System.out.println("Ukoliko zelite da platite kesom odaberite (1), a ukoliko zelite karticom (2)");
+                        int iznos = gost.getVrednostRacuna();
                         int opcijaPlacanja = unesiBroj();
                         if(opcijaPlacanja == 1){
-                            gost.getNovcanik().getKes().plati();
+                            gost.platiRacun(gost.getNovcanik().getKes(), "Kes");
                             System.out.println("Uspesno ste platili racun.");
+                            kafic.dodajKasi(iznos);
                         }else if(opcijaPlacanja == 2){
-                            gost.getNovcanik().getKartica().plati();
+                            gost.platiRacun(gost.getNovcanik().getKartica(), "Kartica");
                             System.out.println("Uspesno ste platili racun.");
+                            kafic.dodajKasi(iznos);
                         }else{
                             System.out.println("Niste uneli pravi izbor (1) ili (2)");
                         }
